@@ -86,7 +86,7 @@ $(SPEC): packaging/$(SPEC).in $(DIST_TEST)
 	awk -v p="$$provides" '{gsub(/%{VERSION}/, "$(VERSION)"); gsub(/%{NPM_PROVIDES}/, p)}1' $< > $@
 
 packaging/arch/PKGBUILD: packaging/arch/PKGBUILD.in
-	sed 's/VERSION/$(VERSION)/; s/SOURCE/$(TARFILE)/' $< > $@
+	sed 's/VERSION/$(VERSION)/; s/SOURCE/$(TARFILE)/; s/NODE_CACHE/$(NODE_CACHE)/;' $< > $@
 
 $(DIST_TEST): $(NODE_MODULES_TEST) $(COCKPIT_REPO_STAMP) $(shell find src/ -type f) package.json build.js
 	NODE_ENV=$(NODE_ENV) ./build.js
