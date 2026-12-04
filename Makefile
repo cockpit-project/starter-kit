@@ -30,7 +30,6 @@ COCKPIT_REPO_FILES = \
 	pkg/lib \
 	test/common \
 	tools/node-archive \
-	tools/node-modules \
 	$(NULL)
 
 COCKPIT_REPO_URL = https://github.com/cockpit-project/cockpit.git
